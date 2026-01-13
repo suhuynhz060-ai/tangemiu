@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Người Anh Yêu 💖</title>
+    <style>
+        :root {
+            --pink-main: #ff85a2;
+            --pink-bg: #ffe4e9;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--pink-bg);
+            font-family: 'Segoe UI', cursive, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Nhạc nền ẩn */
+        #bgMusic { display: none; }
+
+        /* Hiệu ứng trái tim rơi */
+        .falling-heart {
+            position: fixed;
+            top: -20px;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 100;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* Hộp quà ban đầu */
+        #gift-box {
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #gift-box:hover { transform: scale(1.1); }
+        .box-icon { font-size: 100px; animation: wobble 2s infinite; }
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        /* Khung lá thư */
+        #letter-wrapper {
+            display: none;
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px dashed var(--pink-main);
+            position: relative;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Trái tim 3D xoay */
+        .heart-3d-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            perspective: 600px;
+        }
+        .heart-3d {
+            position: relative;
+            width: 50px;
+            height: 80px;
+            margin: 10px auto;
+            background-color: var(--pink-main);
+            border-radius: 50px 50px 0 0;
+            transform: rotate(-45deg);
+            transform-style: preserve-3d;
+            animation: rotate3d 4s infinite linear;
+        }
+        .heart-3d::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background-color: var(--pink-main);
+            border-radius: 50px 50px 0 0;
+            transform: rotate(90deg);
+            left: 15px;
+            top: 15px;
+        }
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg) rotate(-45deg); }
+            100% { transform: rotateY(360deg) rotate(-45deg); }
+        }
+
+        /* Nội dung thư */
+        h2 { color: #d63384; text-align: center; }
+        .text-content {
+            color: #444;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            text-align: center;
+        }
+        .img-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        .img-container img {
+            width: 45%;
+            border-radius: 10px;
+            border: 2px solid var(--pink-main);
+        }
+
+        .btn-nav {
+            background: var(--pink-main);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/q79klm.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="gift-box" onclick="showLetter()">
+        <div class="box-icon">🎁</div>
+        <p style="color: #d63384; font-weight: bold;">Có một món quà nhỏ cho em... Click để mở nhé! ✨</p>
+    </div>
+
+    <div id="letter-wrapper">
+        <div class="heart-3d-container">
+            <div class="heart-3d"></div>
+        </div>
+        
+        <h2>Gửi Em - Công chúa của anh 👑</h2>
+        
+        <div id="part1" class="text-content">
+            <p>Em biết không, từ giây phút đầu tiên gặp em, anh đã biết trái tim mình không còn thuộc về mình nữa rồi. 💖</p>
+            <p>Cảm ơn em đã xuất hiện và làm cho cuộc sống của anh trở nên rực rỡ hơn bao giờ hết. Anh trót "say" nụ cười của em mất rồi!</p>
+            <div class="img-container">
+                <img src="https://files.catbox.moe/uuz4mf.jpeg" alt="Gấu cute">
+                <img src="https://files.catbox.moe/tn40ps.jpeg" alt="Người yêu">
+            </div>
+            <button class="btn-nav" onclick="nextPart()">Em mở tiếp đi ➡</button>
+        </div>
+
+        <div id="part2" class="text-content" style="display: none;">
+            <p>Anh không giỏi nói lời hoa mỹ, nhưng anh chắc chắn một điều: **Anh muốn là người che chở cho em mỗi ngày.** 🌸</p>
+            <p>Cảm ơn em vì sự tử tế, vì đã đến bên anh. Làm người yêu anh nhé, để mỗi ngày anh đều được chăm sóc em như thế này! 🥰</p>
+            <p style="font-style: italic; color: var(--pink-main);">Yêu em rất nhiều! ❤️</p>
+            <button class="btn-nav" onclick="backPart()">⬅ Quay lại</button>
+        </div>
+    </div>
+
+    <script>
+        // Hiệu ứng trái tim rơi
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function showLetter() {
+            document.getElementById('gift-box').style.display = 'none';
+            document.getElementById('letter-wrapper').style.display = 'block';
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.4;
+            music.play();
+        }
+
+        function nextPart() {
+            document.getElementById('part1').style.display = 'none';
+            document.getElementById('part2').style.display = 'block';
+        }
+
+        function backPart() {
+            document.getElementById('part2').style.display = 'none';
+            document.getElementById('part1').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
